@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Студия фитнеса «ПоЗитиВ» — Тренер Марина | Шеболдаева, 97</title>
+  <meta name="description" content="Студия фитнеса «ПоЗитиВ» на ул. Шеболдаева, 97, площадь 2-ой Пятилетки. Тренер Марина. Групповые и индивидуальные тренировки по 55 минут для взрослых и детей." />
+
+  <!-- Подключаем шрифты Montserrat, Nunito и каллиграфический Marck Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@500;600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Подключаем Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+            script: ['Marck Script', 'cursive'],
+          },
+          colors: {
+            positiv: {
+              sage: '#6B9E78',
+              sageDark: '#477654',
+              mintSoft: '#EBF7EE',
+              lavenderSoft: '#F3ECFA',
+              lilac: '#B794D8',
+              violet: '#7E4FA8',
+              violetDark: '#4A2C6B',
+              ink: '#242130',
+              muted: '#5D5770',
+            }
+          },
+          boxShadow: {
+            soft: '0 14px 36px -10px rgba(74, 44, 107, 0.12)',
+            card: '0 10px 26px -8px rgba(71, 118, 84, 0.11)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Плавный акварельный зелёно-фиолетовый фон в женственном спортивном стиле */
+    .watercolor-bg {
+      background:
+        radial-gradient(circle at 12% 14%, rgba(168, 226, 178, 0.55) 0%, transparent 44%),
+        radial-gradient(circle at 88% 18%, rgba(205, 173, 238, 0.55) 0%, transparent 46%),
+        radial-gradient(circle at 50% 62%, rgba(226, 245, 232, 0.65) 0%, transparent 55%),
+        radial-gradient(circle at 80% 88%, rgba(196, 162, 232, 0.45) 0%, transparent 48%),
+        linear-gradient(155deg, #EBF8EE 0%, #F5F2FC 52%, #ECE3F8 100%);
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="watercolor-bg text-positiv-ink font-sans antialiased selection:bg-positiv-lilac/40 selection:text-positiv-violetDark">
+
+  <!-- Навигационная шапка без наезжающих элементов -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-positiv-sage/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
+      <!-- Название студии -->
+      <a href="#top" class="flex items-baseline gap-2 shrink-0 group">
+        <span class="font-display text-[10px] sm:text-xs font-bold uppercase tracking-wider text-positiv-sageDark">Студия фитнеса</span>
+        <span class="font-script text-2xl sm:text-3xl text-positiv-violetDark group-hover:text-positiv-violet transition-colors">«ПоЗитиВ»</span>
+      </a>
+
+      <!-- Десктопное меню -->
+      <nav aria-label="Основная навигация" class="hidden md:flex items-center gap-6 text-sm font-semibold text-positiv-ink/85">
+        <a href="#directions" class="hover:text-positiv-violet transition-colors">Направления</a>
+        <a href="#schedule" class="hover:text-positiv-violet transition-colors">Расписание</a>
+        <a href="#prices" class="hover:text-positiv-violet transition-colors">Цены</a>
+        <a href="#contacts" class="hover:text-positiv-violet transition-colors">Контакты</a>
+      </nav>
+
+      <!-- Кнопка записи и мобильное меню -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="#booking"
+          class="inline-flex items-center justify-center px-3.5 sm:px-5 py-2 rounded-full bg-gradient-to-r from-positiv-sage to-positiv-violet text-white font-display text-xs sm:text-sm font-bold shadow-sm hover:opacity-95 transition"
+        >
+          Записаться
+        </a>
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+          aria-label="Открыть меню"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/90 border border-positiv-sage/25 text-positiv-violetDark hover:bg-positiv-mintSoft transition"
+        >
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Выпадающее мобильное меню -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-positiv-sage/20 bg-white/95 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-1 text-sm font-semibold text-positiv-ink">
+        <a href="#directions" class="mobile-nav-link py-2.5 px-3 rounded-xl hover:bg-positiv-mintSoft">Направления тренировок</a>
+        <a href="#schedule" class="mobile-nav-link py-2.5 px-3 rounded-xl hover:bg-positiv-mintSoft">Расписание занятий</a>
+        <a href="#prices" class="mobile-nav-link py-2.5 px-3 rounded-xl hover:bg-positiv-lavenderSoft">Цены и абонементы</a>
+        <a href="#booking" class="mobile-nav-link py-2.5 px-3 rounded-xl hover:bg-positiv-mintSoft">Форма записи</a>
+        <a href="#contacts" class="mobile-nav-link py-2.5 px-3 rounded-xl hover:bg-positiv-lavenderSoft">Адрес и контакты</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Главный экран -->
+    <section class="pt-10 pb-14 sm:pt-14 sm:pb-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-panel rounded-3xl p-6 sm:p-10 lg:p-12 shadow-soft border border-white/80">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <!-- Левая колонка: приветствие, суть студии и кнопки -->
+            <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+              <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-positiv-sage/25 text-xs sm:text-sm font-semibold text-positiv-sageDark">
+                <span>Тренер Марина</span>
+                <span class="text-positiv-lilac">•</span>
+                <span>Взрослые и дети</span>
+                <span class="text-positiv-lilac">•</span>
+                <span>55 минут</span>
+              </div>
+
+              <div class="space-y-1">
+                <p class="font-display text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-positiv-violet">
+                  Студия фитнеса
+                </p>
+                <h1 class="font-script text-5xl sm:text-6xl lg:text-7xl text-positiv-violetDark leading-none">
+                  «ПоЗитиВ»
+                </h1>
+              </div>
+
+              <p class="text-base sm:text-lg text-positiv-ink/85 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                Тёплое, женственное и при этом по-настоящему спортивное пространство для движения, силы и гибкости на
+                <strong class="text-positiv-violetDark font-bold">ул. Шеболдаева, 97, площадь 2-ой Пятилетки</strong>.
+                Занимаемся в мини-группах и индивидуально с бережным вниманием к технике и самочувствию.
+              </p>
+
+              <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+                <a
+                  href="#booking"
+                  class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-2xl bg-gradient-to-r from-positiv-sageDark to-positiv-violet text-white font-display text-sm font-bold shadow-card hover:opacity-95 transition"
+                >
+                  Записаться на занятие
+                </a>
+                <a
+                  href="#schedule"
+                  class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-2xl bg-white text-positiv-violetDark border border-positiv-lilac/50 font-display text-sm font-bold hover:bg-positiv-lavenderSoft/60 transition"
+                >
+                  Смотреть расписание
+                </a>
+              </div>
+            </div>
+
+            <!-- Правая колонка: ключевые параметры студии -->
+            <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
+              <div class="p-4 sm:p-5 rounded-2xl bg-positiv-mintSoft/80 border border-positiv-sage/25">
+                <p class="font-display text-xs font-bold uppercase tracking-wider text-positiv-sageDark">Форматы занятий</p>
+                <p class="font-display text-base sm:text-lg font-bold text-positiv-ink mt-1">
+                  Мини-группы и индивидуально
+                </p>
+                <p class="text-sm text-positiv-muted mt-1">
+                  Отдельные группы для взрослых и детей по выбранному направлению.
+                </p>
+              </div>
+
+              <div class="p-4 sm:p-5 rounded-2xl bg-positiv-lavenderSoft/80 border border-positiv-lilac/40">
+                <p class="font-display text-xs font-bold uppercase tracking-wider text-positiv-violet">Длительность и цена</p>
+                <p class="font-display text-base sm:text-lg font-bold text-positiv-ink mt-1">
+                  55 минут • От 750 ₽ за разовое
+                </p>
+                <p class="text-sm text-positiv-muted mt-1">
+                  Единый прайс для взрослых и детей, выгодные абонементы на 4, 8 и 12 занятий.
+                </p>
+              </div>
+
+              <div class="sm:col-span-2 lg:col-span-1 p-4 sm:p-5 rounded-2xl bg-white/95 border border-positiv-sage/20 flex items-center justify-between gap-4">
+                <div>
+                  <p class="font-display text-xs font-bold uppercase tracking-wider text-positiv-sageDark">Адрес студии</p>
+                  <p class="font-display text-sm sm:text-base font-bold text-positiv-ink mt-0.5">
+                    ул. Шеболдаева, 97, площадь 2-ой Пятилетки
+                  </p>
+                </div>
+                <a
+                  href="#contacts"
+                  class="shrink-0 px-3.5 py-2 rounded-xl bg-positiv-mintSoft text-positiv-sageDark font-display text-xs font-bold hover:bg-positiv-sage/20 transition"
+                >
+                  Контакты
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок направлений тренировок -->
+    <section id="directions" class="py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-10 space-y-2">
+          <p class="font-display text-xs font-bold uppercase tracking-[0.18em] text-positiv-sageDark">
+            Направления студии
+          </p>
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-positiv-violetDark">
+            Тренировки под разные цели и настроение
+          </h2>
+          <p class="text-sm sm:text-base text-positiv-muted">
+            Каждое занятие длится 55 минут и проходит в поддерживающей атмосфере под контролем тренера Марины.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- 1. Силовые тренировки -->
+          <article class="glass-panel rounded-3xl p-6 border border-positiv-sage/20 shadow-card flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="inline-flex items-center px-3 py-1 rounded-full bg-positiv-mintSoft text-positiv-sageDark font-display text-xs font-bold">
+                01 • Сила и тонус
+              </div>
+              <h3 class="font-display text-xl font-bold text-positiv-violetDark">Силовые тренировки</h3>
+              <p class="text-sm text-positiv-ink/85 leading-relaxed">
+                Включают классические силовые занятия, формат <strong>микс</strong> и связки <strong>силовых с кардио</strong>. Помогают безопасно укрепить мышцы, подтянуть силуэт и зарядиться энергией.
+              </p>
+              <ul class="space-y-1.5 text-sm text-positiv-muted pt-1">
+                <li>• Укрепление мышц всего тела и формирование красивого рельефа</li>
+                <li>• Повышение силовой выносливости и тонуса</li>
+                <li>• Ускорение обмена веществ и поддержка здоровья суставов</li>
+              </ul>
+            </div>
+            <div class="pt-5 mt-5 border-t border-positiv-sage/15">
+              <button
+                type="button"
+                data-select-direction="Силовые тренировки"
+                class="select-direction-btn w-full py-2.5 px-4 rounded-xl bg-positiv-mintSoft text-positiv-sageDark font-display text-xs font-bold hover:bg-positiv-sage hover:text-white transition"
+              >
+                Выбрать для записи
+              </button>
+            </div>
+          </article>
+
+          <!-- 2. Кардиотренировки -->
+          <article class="glass-panel rounded-3xl p-6 border border-positiv-lilac/35 shadow-soft flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="inline-flex items-center px-3 py-1 rounded-full bg-positiv-lavenderSoft text-positiv-violet font-display text-xs font-bold">
+                02 • Выносливость и бодрость
+              </div>
+              <h3 class="font-display text-xl font-bold text-positiv-violetDark">Кардиотренировки</h3>
+              <p class="text-sm text-positiv-ink/85 leading-relaxed">
+                Динамичные занятия для тех, кто хочет расшевелиться после рабочего дня, прогнать усталость и почувствовать лёгкость в теле.
+              </p>
+              <ul class="space-y-1.5 text-sm text-positiv-muted pt-1">
+                <li>• Развитие выносливости сердечно-сосудистой и дыхательной систем</li>
+                <li>• Активный расход калорий и снижение уровня стресса</li>
+                <li>• Прилив бодрости и ровный уровень энергии в течение дня</li>
+              </ul>
+            </div>
+            <div class="pt-5 mt-5 border-t border-positiv-lilac/25">
+              <button
+                type="button"
+                data-select-direction="Кардиотренировки"
+                class="select-direction-btn w-full py-2.5 px-4 rounded-xl bg-positiv-lavenderSoft text-positiv-violet font-display text-xs font-bold hover:bg-positiv-violet hover:text-white transition"
+              >
+                Выбрать для записи
+              </button>
+            </div>
+          </article>
+
+          <!-- 3. Пилатес -->
+          <article class="glass-panel rounded-3xl p-6 border border-positiv-sage/20 shadow-card flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="inline-flex items-center px-3 py-1 rounded-full bg-positiv-mintSoft text-positiv-sageDark font-display text-xs font-bold">
+                03 • Баланс и контроль
+              </div>
+              <h3 class="font-display text-xl font-bold text-positiv-violetDark">Пилатес</h3>
+              <p class="text-sm text-positiv-ink/85 leading-relaxed">
+                Вдумчивая работа с дыханием и плавными точными движениями без рывков и перегрузки. Отлично подходит для восстановления баланса тела.
+              </p>
+              <ul class="space-y-1.5 text-sm text-positiv-muted pt-1">
+                <li>• Укрепление глубоких мышц кора и стабилизаторов</li>
+                <li>• Развитие гибкости, координации и контроля над телом</li>
+                <li>• Снятие лишнего напряжения и бережная проработка мышц</li>
+              </ul>
+            </div>
+            <div class="pt-5 mt-5 border-t border-positiv-sage/15">
+              <button
+                type="button"
+                data-select-direction="Пилатес"
+                class="select-direction-btn w-full py-2.5 px-4 rounded-xl bg-positiv-mintSoft text-positiv-sageDark font-display text-xs font-bold hover:bg-positiv-sage hover:text-white transition"
+              >
+                Выбрать для записи
+              </button>
+            </div>
+          </article>
+
+          <!-- 4. Здоровая спина -->
+          <article class="glass-panel rounded-3xl p-6 border border-positiv-lilac/35 shadow-soft flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="inline-flex items-center px-3 py-1 rounded-full bg-positiv-lavenderSoft text-positiv-violet font-display text-xs font-bold">
+                04 • Осанка и лёгкость
+              </div>
+              <h3 class="font-display text-xl font-bold text-positiv-violetDark">Здоровая спина (+ растяжка)</h3>
+              <p class="text-sm text-positiv-ink/85 leading-relaxed">
+                Мягкое укрепление спины и растяжка для тех, кто много сидит за компьютером, за рулём или устаёт от статичной нагрузки.
+              </p>
+              <ul class="space-y-1.5 text-sm text-positiv-muted pt-1">
+                <li>• Разгрузка позвоночника и снятие зажимов в шее и пояснице</li>
+                <li>• Формирование крепкого мышечного корсета и красивой осанки</li>
+                <li>• Улучшение подвижности суставов и эластичности мышц</li>
+              </ul>
+            </div>
+            <div class="pt-5 mt-5 border-t border-positiv-lilac/25">
+              <button
+                type="button"
+                data-select-direction="Здоровая спина + растяжка"
+                class="select-direction-btn w-full py-2.5 px-4 rounded-xl bg-positiv-lavenderSoft text-positiv-violet font-display text-xs font-bold hover:bg-positiv-violet hover:text-white transition"
+              >
+                Выбрать для записи
+              </button>
+            </div>
+          </article>
+
+          <!-- 5. Аэрофитнес -->
+          <article class="glass-panel rounded-3xl p-6 border border-positiv-sage/20 shadow-card flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="inline-flex items-center px-3 py-1 rounded-full bg-positiv-mintSoft text-positiv-sageDark font-display text-xs font-bold">
+                05 • Полотна и гибкость
+              </div>
+              <h3 class="font-display text-xl font-bold text-positiv-violetDark">Аэрофитнес (полотна)</h3>
+              <p class="text-sm text-positiv-ink/85 leading-relaxed">
+                Растяжка на воздушных полотнах и силовые тренировки с использованием полотен. Яркое направление для взрослых и детей с ощущением полёта.
+              </p>
+              <ul class="space-y-1.5 text-sm text-positiv-muted pt-1">
+                <li>• Глубокая растяжка в полотнах и развитие гибкости</li>
+                <li>• Силовая нагрузка на корпус, руки и хват в формате микс</li>
+                <li>• Развитие координации, ловкости и отличного настроения</li>
+              </ul>
+            </div>
+            <div class="pt-5 mt-5 border-t border-positiv-sage/15">
+              <button
+                type="button"
+                data-select-direction="Аэрофитнес (полотна)"
+                class="select-direction-btn w-full py-2.5 px-4 rounded-xl bg-positiv-mintSoft text-positiv-sageDark font-display text-xs font-bold hover:bg-positiv-sage hover:text-white transition"
+              >
+                Выбрать для записи
+              </button>
+            </div>
+          </article>
+
+          <!-- 6. Скоро в студии: МФР и степы -->
+          <article class="rounded-3xl p-6 bg-gradient-to-br from-positiv-mintSoft/90 via-white/90 to-positiv-lavenderSoft/90 border border-dashed border-positiv-violet/40 shadow-soft flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="inline-flex items-center px-3 py-1 rounded-full bg-positiv-violet/10 text-positiv-violetDark font-display text-xs font-bold">
+                Скоро в студии
+              </div>
+              <h3 class="font-display text-xl font-bold text-positiv-violetDark">МФР и степ-аэробика</h3>
+              <p class="text-sm text-positiv-ink/85 leading-relaxed">
+                Готовим к запуску два новых формата, которые дополнят расписание студии для восстановления и энергичного движения:
+              </p>
+              <ul class="space-y-2 text-sm text-positiv-ink/85 pt-1">
+                <li>
+                  <strong class="text-positiv-sageDark">МФР (миофасциальный релиз)</strong> — мягкое расслабление фасций и мышц, снятие спазмов и ускорение восстановления.
+                </li>
+                <li>
+                  <strong class="text-positiv-violet">Степ-аэробика</strong> — ритмичные связки на степ-платформах для координации, выносливости и бодрости.
+                </li>
+              </ul>
+            </div>
+            <div class="pt-5 mt-5 border-t border-positiv-violet/15">
+              <a
+                href="#booking"
+                class="block text-center w-full py-2.5 px-4 rounded-xl bg-white text-positiv-violetDark border border-positiv-violet/25 font-display text-xs font-bold hover:bg-positiv-lavenderSoft/60 transition"
+              >
+                Узнать о старте новых групп
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок расписания -->
+    <section id="schedule" class="py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-white/80 shadow-soft">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+            <div class="space-y-2 max-w-2xl">
+              <p class="font-display text-xs font-bold uppercase tracking-[0.18em] text-positiv-violet">
+                Расписание занятий
+              </p>
+              <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-positiv-violetDark">
+                График тренировок на неделю
+              </h2>
+              <p class="text-sm sm:text-base text-positiv-muted">
+                Длительность каждого занятия — <strong>55 минут</strong>. Также доступны индивидуальные тренировки по согласованию с тренером Мариной.
+              </p>
+            </div>
+
+            <!-- Фильтры по категориям -->
+            <div id="scheduleFilters" class="flex flex-wrap gap-2" role="group" aria-label="Фильтр расписания">
+              <button
+                type="button"
+                data-filter="all"
+                class="schedule-filter-btn active px-4 py-2 rounded-full font-display text-xs font-bold bg-positiv-violetDark text-white transition"
+              >
+                Все дни
+              </button>
+              <button
+                type="button"
+                data-filter="mix"
+                class="schedule-filter-btn px-4 py-2 rounded-full font-display text-xs font-bold bg-white text-positiv-ink border border-positiv-sage/25 hover:bg-positiv-mintSoft transition"
+              >
+                Взрослые / Микс
+              </button>
+              <button
+                type="button"
+                data-filter="kids"
+                class="schedule-filter-btn px-4 py-2 rounded-full font-display text-xs font-bold bg-white text-positiv-ink border border-positiv-lilac/40 hover:bg-positiv-lavenderSoft transition"
+              >
+                Дети
+              </button>
+              <button
+                type="button"
+                data-filter="aerial-back"
+                class="schedule-filter-btn px-4 py-2 rounded-full font-display text-xs font-bold bg-white text-positiv-ink border border-positiv-lilac/40 hover:bg-positiv-lavenderSoft transition"
+              >
+                Полотна и спина
+              </button>
+              <button
+                type="button"
+                data-filter="strength-cardio"
+                class="schedule-filter-btn px-4 py-2 rounded-full font-display text-xs font-bold bg-white text-positiv-ink border border-positiv-sage/25 hover:bg-positiv-mintSoft transition"
+              >
+                Силовые и кардио
+              </button>
+            </div>
+          </div>
+
+          <!-- Карточки дней недели (Пн - Сб) -->
+          <div id="scheduleGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Понедельник -->
+            <div class="day-card rounded-2xl bg-white/95 p-5 border border-positiv-sage/20 shadow-sm space-y-3.5" data-categories="mix strength-cardio">
+              <div class="flex items-center justify-between border-b border-positiv-sage/15 pb-2.5">
+                <h3 class="font-display text-lg font-bold text-positiv-violetDark">Понедельник</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-positiv-mintSoft text-positiv-sageDark">55 мин</span>
+              </div>
+              <div class="space-y-2.5">
+                <div class="slot-item p-3 rounded-xl bg-positiv-mintSoft/55 flex items-center justify-between gap-3" data-cats="mix strength-cardio">
+                  <div>
+                    <p class="font-display text-sm font-bold text-positiv-violetDark">18.15</p>
+                    <p class="text-sm font-semibold text-positiv-ink">Силовая (микс)</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-slot="Понедельник, 18.15 — Силовая (микс)"
+                    class="slot-book-btn px-3 py-1.5 rounded-lg bg-white text-positiv-sageDark font-display text-xs font-bold border border-positiv-sage/25 hover:bg-positiv-sage hover:text-white transition"
+                  >
+                    Запись
+                  </button>
+                </div>
+
+                <div class="slot-item p-3 rounded-xl bg-positiv-lavenderSoft/55 flex items-center justify-between gap-3" data-cats="strength-cardio">
+                  <div>
+                    <p class="font-display text-sm font-bold text-positiv-violetDark">19.15</p>
+                    <p class="text-sm font-semibold text-positiv-ink">Силовая / кардио</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-slot="Понедельник, 19.15 — Силовая / кардио"
+                    class="slot-book-btn px-3 py-1.5 rounded-lg bg-white text-positiv-violet font-display text-xs font-bold border border-positiv-lilac/40 hover:bg-positiv-violet hover:text-white transition"
+                  >
+                    Запись
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Вторник -->
+            <div class="day-card rounded-2xl bg-white/95 p-5 border border-positiv-lilac/35 shadow-sm space-y-3.5" data-categories="aerial-back">
+              <div class="flex items-center justify-between border-b border-positiv-lilac/25 pb-2.5">
+                <h3 class="font-display text-lg font-bold text-positiv-violetDark">Вторник</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-positiv-lavenderSoft text-positiv-violet">55 мин</span>
+              </div>
+              <div class="space-y-2.5">
+                <div class="slot-item p-3 rounded-xl bg-positiv-mintSoft/55 flex items-center justify-between gap-3" data-cats="aerial-back">
+                  <div>
+                    <p class="font-display text-sm font-bold text-positiv-violetDark">18.15</p>
+                    <p class="text-sm font-semibold text-positiv-ink">Здоровая спина + растяжка</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-slot="Вторник, 18.15 — Здоровая спина + растяжка"
+                    class="slot-book-btn px-3 py-1.5 rounded-lg bg-white text-positiv-sageDark font-display text-xs font-bold border border-positiv-sage/25 hover:bg-positiv-sage hover:text-white transition"
+                  >
+                    Запись
+                  </button>
+                </div>
+
+                <div class="slot-item p-3 rounded-xl bg-positiv-lavenderSoft/55 flex items-center justify-between gap-3" data-cats="aerial-back">
+                  <div>
+                    <p class="font-display text-sm font-bold text-positiv-violetDark">19.15</p>
+                    <p class="text-sm font-semibold text-positiv-ink">Полотна / растяжка</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-slot="Вторник, 19.15 — Полотна / растяжка"
+                    class="slot-book-btn px-3 py-1.5 rounded-lg bg-white text-positiv-violet font-display text-xs font-bold border border-positiv-lilac/40 hover:bg-positiv-violet hover:text-white transition"
+                  >
+                    Запись
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Среда -->
+            <div class="day-card rounded-2xl bg-white/95 p-5 border border-positiv-sage/20 shadow-sm space-y-3.5" data-categories="kids mix aerial-back">
+              <div class="flex items-center justify-between border-b border-positiv-sage/15 pb-2.5">
+                <h3 class="font-display text-lg font-bold text-positiv-violetDark">Среда</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-positiv-mintSoft text-positiv-sageDark">55 мин</span>
+              </div>
+              <div class="space-y-2.5">
+                <div class="slot-item p-3 rounded-xl bg-positiv-lavenderSoft/65 flex items-center justify-between gap-3" data-cats="kids aerial-back">
+                  <div>
+                    <p class="font-display text-sm font-bold text-positiv-violetDark">17.00</p>
+                    <p class="text-sm font-semibold text-positiv-ink">Полотна / дети</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-slot="Среда, 17.00 — Полотна / дети"
+                    class="slot-book-btn px-3 py-1.5 rounded-lg bg-white text-positiv-violet font-display text-xs font-bold border border-positiv-lilac/40 hover:bg-positiv-violet hover:text-white transition"
+                  >
+                    Запись
+                  </button>
+                </div>
+
+                <div class="slot-item p-3 rounded-xl bg-positiv-mintSoft/55 flex items-center justify-between gap-3" data-cats="mix aerial-back">
+                  <div>
+                    <p class="font-display text-sm font-bold text-positiv-violetDark">18.15</p>
+                    <p class="text-sm font-semibold text-positiv-ink">Полотна / микс</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-slot="Среда, 18.15 — Полотна / микс"
+                    class="slot-book-btn px-3 py-1.5 rounded-lg bg-white text-positiv-sageDark font-display text-xs font-bold border border-positiv-sage/25 hover:bg-positiv-sage hover:text-white transition"
+                  >
+                    Запись
+                  </button>
+                </div>
+
+                <div class="slot-item p-3 rounded-xl bg-positiv-lavenderSoft/55 flex items-center justify-between gap-3" data-cats="aerial-back">
+                  <div>
+                    <p class="font-display text-sm font-bold text-positiv-violetDark">19.15</p>
+                    <p class="text-sm font-semibold text-positiv-ink">Полотна / растяжка</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-slot="Среда, 19.15 — Полотна / растяжка"
+                    class="slot-book-btn px-3 py-1.5 rounded-lg bg-white text-positiv-violet font-display text-xs font-bold border border-positiv-lilac/40 hover:bg-positiv-violet hover:text-white transition"
+                  >
+                    Запись
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Четверг -->
+            <div class="day-card rounded-2xl bg-white/95 p-5 border border-positiv-sage/20 shadow-sm space-y-3.5" data-categories="strength-cardio">
+              <div class="flex items-center justify-between border-b border-positiv-sage/15 pb-2.5">
+                <h3 class="font-display text-lg font-bold text-positiv-violetDark">Четверг</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-positiv-mintSoft text-positiv-sageDark">55 мин</span>
+              </div>
+              <div class="space-y-2.5">
+                <div class="slot-item p-3 rounded-xl bg-positiv-mintSoft/55 flex items-center justify-between gap-3" data-cats="strength-cardio">
+                  <div>
+                    <p class="font-display text-sm font-bold text-positiv-violetDark">18.15</p>
+                    <p class="text-sm font-semibold text-positiv-ink">Силовая / кардио</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-slot="Четверг, 18.15 — Силовая / кардио"
+                    class="slot-book-btn px-3 py-1.5 rounded-lg bg-white text-positiv-sageDark font-display text-xs font-bold border border-positiv-sage/25 hover:bg-positiv-sage hover:text-white transition"
+                  >
+                    Запись
+                  </button>
+                </div>
+
+                <div class="slot-item p-3 rounded-xl bg-positiv-lavenderSoft/55 flex items-center justify-between gap-3" data-cats="strength-cardio">
+                  <div>
+                    <p class="font-display text-sm font-bold text-positiv-violetDark">19.15</p>
+                    <p class="text-sm font-semibold text-positiv-ink">Силовая</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-slot="Четверг, 19.15 — Силовая"
+                    class="slot-book-btn px-3 py-1.5 rounded-lg bg-white text-positiv-violet font-display text-xs font-bold border border-positiv-lilac/40 hover:bg-positiv-violet hover:text-white transition"
+                  >
+                    Запись
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Пятница -->
+            <div class="day-card rounded-2xl bg-white/95 p-5 border border-positiv-lilac/35 shadow-sm space-y-3.5" data-categories="kids aerial-back">
+              <div class="flex items-center justify-between border-b border-positiv-lilac/25 pb-2.5">
+                <h3 class="font-display text-lg font-bold text-positiv-violetDark">Пятница</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-positiv-lavenderSoft text-positiv-violet">55 мин</span>
+              </div>
+              <div class="space-y-2.5">
+                <div class="slot-item p-3 rounded-xl bg-positiv-lavenderSoft/65 flex items-center justify-between gap-3" data-cats="kids aerial-back">
+                  <div>
+                    <p class="font-display text-sm font-bold text-positiv-violetDark">18.30</p>
+                    <p class="text-sm font-semibold text-positiv-ink">Полотна / дети</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-slot="Пятница, 18.30 — Полотна / дети"
+                    class="slot-book-btn px-3 py-1.5 rounded-lg bg-white text-positiv-violet font-display text-xs font-bold border border-positiv-lilac/40 hover:bg-positiv-violet hover:text-white transition"
+                  >
+                    Запись
+                  </button>
+                </div>
+
+                <div class="slot-item p-3 rounded-xl bg-positiv-mintSoft/55 flex items-center justify-between gap-3" data-cats="kids aerial-back">
+                  <div>
+                    <p class="font-display text-sm font-bold text-positiv-violetDark">19.30</p>
+                    <p class="text-sm font-semibold text-positiv-ink">Полотна / дети</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-slot="Пятница, 19.30 — Полотна / дети"
+                    class="slot-book-btn px-3 py-1.5 rounded-lg bg-white text-positiv-sageDark font-display text-xs font-bold border border-positiv-sage/25 hover:bg-positiv-sage hover:text-white transition"
+                  >
+                    Запись
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Суббота -->
+            <div class="day-card rounded-2xl bg-white/95 p-5 border border-positiv-sage/20 shadow-sm space-y-3.5" data-categories="mix aerial-back">
+              <div class="flex items-center justify-between border-b border-positiv-sage/15 pb-2.5">
+                <h3 class="font-display text-lg font-bold text-positiv-violetDark">Суббота</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-positiv-mintSoft text-positiv-sageDark">55 мин</span>
+              </div>
+              <div class="space-y-2.5">
+                <div class="slot-item p-3 rounded-xl bg-positiv-mintSoft/55 flex items-center justify-between gap-3" data-cats="mix aerial-back">
+                  <div>
+                    <p class="font-display text-sm font-bold text-positiv-violetDark">10.00</p>
+                    <p class="text-sm font-semibold text-positiv-ink">Полотна / микс</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-slot="Суббота, 10.00 — Полотна / микс"
+                    class="slot-book-btn px-3 py-1.5 rounded-lg bg-white text-positiv-sageDark font-display text-xs font-bold border border-positiv-sage/25 hover:bg-positiv-sage hover:text-white transition"
+                  >
+                    Запись
+                  </button>
+                </div>
+
+                <div class="slot-item p-3 rounded-xl bg-positiv-lavenderSoft/55 flex items-center justify-between gap-3" data-cats="aerial-back">
+                  <div>
+                    <p class="font-display text-sm font-bold text-positiv-violetDark">11.00</p>
+                    <p class="text-sm font-semibold text-positiv-ink">Полотна / растяжка</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-slot="Суббота, 11.00 — Полотна / растяжка"
+                    class="slot-book-btn px-3 py-1.5 rounded-lg bg-white text-positiv-violet font-display text-xs font-bold border border-positiv-lilac/40 hover:bg-positiv-violet hover:text-white transition"
+                  >
+                    Запись
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Примечание про пилатес, групповые и индивидуальные занятия -->
+          <div class="mt-6 p-4 rounded-2xl bg-positiv-lavenderSoft/60 border border-positiv-lilac/35 text-sm text-positiv-ink/85 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p>
+              <strong>Пилатес</strong> и занятия по выбранному направлению доступны как в <strong>групповом формате</strong>, так и в <strong>индивидуальном формате</strong> (55 минут).
+            </p>
+            <a href="#prices" class="shrink-0 font-display text-xs font-bold text-positiv-violetDark underline underline-offset-4">
+              Перейти к ценам →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок прайс-листа -->
+    <section id="prices" class="py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-10 space-y-2">
+          <p class="font-display text-xs font-bold uppercase tracking-[0.18em] text-positiv-sageDark">
+            Стоимость занятий
+          </p>
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-positiv-violetDark">
+            Прозрачные цены для взрослых и детей
+          </h2>
+          <p class="text-sm sm:text-base text-positiv-muted">
+            Единая стоимость для взрослых и детей. Продолжительность любого занятия — <strong>55 минут</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- Разовая тренировка -->
+          <div class="glass-panel rounded-3xl p-5 border border-positiv-sage/20 shadow-card flex flex-col justify-between">
+            <div class="space-y-2">
+              <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-positiv-mintSoft text-positiv-sageDark">
+                55 минут
+              </span>
+              <h3 class="font-display text-base font-bold text-positiv-violetDark">Разовая тренировка</h3>
+              <p class="font-display text-3xl font-extrabold text-positiv-ink pt-1">750 ₽</p>
+              <p class="text-xs text-positiv-muted">750 ₽ за 1 занятие</p>
+            </div>
+            <button
+              type="button"
+              data-select-price="Разовая тренировка (750 ₽)"
+              class="select-price-btn mt-5 w-full py-2.5 px-3 rounded-xl bg-positiv-mintSoft text-positiv-sageDark font-display text-xs font-bold hover:bg-positiv-sage hover:text-white transition"
+            >
+              Выбрать
+            </button>
+          </div>
+
+          <!-- Абонемент на 4 занятия -->
+          <div class="glass-panel rounded-3xl p-5 border border-positiv-lilac/35 shadow-soft flex flex-col justify-between">
+            <div class="space-y-2">
+              <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-positiv-lavenderSoft text-positiv-violet">
+                55 минут × 4
+              </span>
+              <h3 class="font-display text-base font-bold text-positiv-violetDark">Абонемент на 4 занятия</h3>
+              <p class="font-display text-3xl font-extrabold text-positiv-ink pt-1">2 500 ₽</p>
+              <p class="text-xs text-positiv-muted">625 ₽ за занятие</p>
+            </div>
+            <button
+              type="button"
+              data-select-price="Абонемент на 4 занятия (2 500 ₽)"
+              class="select-price-btn mt-5 w-full py-2.5 px-3 rounded-xl bg-positiv-lavenderSoft text-positiv-violet font-display text-xs font-bold hover:bg-positiv-violet hover:text-white transition"
+            >
+              Выбрать
+            </button>
+          </div>
+
+          <!-- Абонемент на 8 занятий -->
+          <div class="glass-panel rounded-3xl p-5 border border-positiv-sage/30 shadow-card flex flex-col justify-between">
+            <div class="space-y-2">
+              <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-positiv-mintSoft text-positiv-sageDark">
+                55 минут × 8
+              </span>
+              <h3 class="font-display text-base font-bold text-positiv-violetDark">Абонемент на 8 занятий</h3>
+              <p class="font-display text-3xl font-extrabold text-positiv-ink pt-1">4 200 ₽</p>
+              <p class="text-xs text-positiv-muted">525 ₽ за занятие</p>
+            </div>
+            <button
+              type="button"
+              data-select-price="Абонемент на 8 занятий (4 200 ₽)"
+              class="select-price-btn mt-5 w-full py-2.5 px-3 rounded-xl bg-positiv-mintSoft text-positiv-sageDark font-display text-xs font-bold hover:bg-positiv-sage hover:text-white transition"
+            >
+              Выбрать
+            </button>
+          </div>
+
+          <!-- Абонемент на 12 занятий -->
+          <div class="rounded-3xl p-5 bg-gradient-to-b from-white to-positiv-lavenderSoft/75 border-2 border-positiv-violet/45 shadow-soft flex flex-col justify-between">
+            <div class="space-y-2">
+              <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-positiv-violet text-white">
+                Выгоднее всего • × 12
+              </span>
+              <h3 class="font-display text-base font-bold text-positiv-violetDark">Абонемент на 12 занятий</h3>
+              <p class="font-display text-3xl font-extrabold text-positiv-violetDark pt-1">5 400 ₽</p>
+              <p class="text-xs text-positiv-muted">450 ₽ за занятие</p>
+            </div>
+            <button
+              type="button"
+              data-select-price="Абонемент на 12 занятий (5 400 ₽)"
+              class="select-price-btn mt-5 w-full py-2.5 px-3 rounded-xl bg-positiv-violetDark text-white font-display text-xs font-bold hover:bg-positiv-violet transition"
+            >
+              Выбрать
+            </button>
+          </div>
+
+          <!-- Индивидуальная тренировка -->
+          <div class="sm:col-span-2 lg:col-span-1 glass-panel rounded-3xl p-5 border border-positiv-lilac/35 shadow-soft flex flex-col justify-between">
+            <div class="space-y-2">
+              <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-positiv-lavenderSoft text-positiv-violet">
+                Персонально • 55 мин
+              </span>
+              <h3 class="font-display text-base font-bold text-positiv-violetDark">Индивидуальная тренировка</h3>
+              <p class="font-display text-3xl font-extrabold text-positiv-ink pt-1">1 500 ₽</p>
+              <p class="text-xs text-positiv-muted">Индивидуальный подход тренера</p>
+            </div>
+            <button
+              type="button"
+              data-select-price="Индивидуальная тренировка (1 500 ₽)"
+              class="select-price-btn mt-5 w-full py-2.5 px-3 rounded-xl bg-positiv-lavenderSoft text-positiv-violet font-display text-xs font-bold hover:bg-positiv-violet hover:text-white transition"
+            >
+              Выбрать
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок формы записи и контактов -->
+    <section id="booking" class="py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <!-- Левая колонка: интерактивная форма записи -->
+          <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 border border-white/80 shadow-soft">
+            <div class="space-y-1.5 mb-6">
+              <p class="font-display text-xs font-bold uppercase tracking-[0.18em] text-positiv-sageDark">
+                Онлайн-заявка
+              </p>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-positiv-violetDark">
+                Записаться на занятие к Марине
+              </h2>
+              <p class="text-sm text-positiv-muted">
+                Выберите направление, формат и тариф — форма автоматически соберёт готовое сообщение для отправки в мессенджер или копирования.
+              </p>
+            </div>
+
+            <form id="bookingForm" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="clientName" class="block font-display text-xs font-bold uppercase tracking-wider text-positiv-ink mb-1.5">
+                    Ваше имя
+                  </label>
+                  <input
+                    type="text"
+                    id="clientName"
+                    name="clientName"
+                    placeholder="Например, Анна"
+                    class="w-full px-4 py-3 rounded-xl bg-white border border-positiv-sage/25 text-sm text-positiv-ink focus:outline-none focus:border-positiv-violet"
+                  />
+                </div>
+
+                <div>
+                  <label for="participantType" class="block font-display text-xs font-bold uppercase tracking-wider text-positiv-ink mb-1.5">
+                    Для кого тренировка
+                  </label>
+                  <select
+                    id="participantType"
+                    name="participantType"
+                    class="w-full px-4 py-3 rounded-xl bg-white border border-positiv-sage/25 text-sm text-positiv-ink focus:outline-none focus:border-positiv-violet"
+                  >
+                    <option value="Взрослый">Взрослый</option>
+                    <option value="Ребёнок">Ребёнок</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="directionSelect" class="block font-display text-xs font-bold uppercase tracking-wider text-positiv-ink mb-1.5">
+                    Направление
+                  </label>
+                  <select
+                    id="directionSelect"
+                    name="directionSelect"
+                    class="w-full px-4 py-3 rounded-xl bg-white border border-positiv-sage/25 text-sm text-positiv-ink focus:outline-none focus:border-positiv-violet"
+                  >
+                    <option value="Силовые тренировки">Силовые тренировки</option>
+                    <option value="Кардиотренировки">Кардиотренировки</option>
+                    <option value="Пилатес">Пилатес</option>
+                    <option value="Здоровая спина + растяжка">Здоровая спина + растяжка</option>
+                    <option value="Аэрофитнес (полотна)">Аэрофитнес (полотна)</option>
+                    <option value="МФР / Степ-аэробика (анонс)">МФР / Степ-аэробика (анонс)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="formatSelect" class="block font-display text-xs font-bold uppercase tracking-wider text-positiv-ink mb-1.5">
+                    Формат и тариф
+                  </label>
+                  <select
+                    id="formatSelect"
+                    name="formatSelect"
+                    class="w-full px-4 py-3 rounded-xl bg-white border border-positiv-sage/25 text-sm text-positiv-ink focus:outline-none focus:border-positiv-violet"
+                  >
+                    <option value="Разовая тренировка (750 ₽)">Разовая тренировка — 750 ₽</option>
+                    <option value="Абонемент на 4 занятия (2 500 ₽)">Абонемент на 4 занятия — 2 500 ₽</option>
+                    <option value="Абонемент на 8 занятий (4 200 ₽)">Абонемент на 8 занятий — 4 200 ₽</option>
+                    <option value="Абонемент на 12 занятий (5 400 ₽)">Абонемент на 12 занятий — 5 400 ₽</option>
+                    <option value="Индивидуальная тренировка (1 500 ₽)">Индивидуальная тренировка — 1 500 ₽</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="preferredTime" class="block font-display text-xs font-bold uppercase tracking-wider text-positiv-ink mb-1.5">
+                  Предпочитаемый день, время или комментарий
+                </label>
+                <input
+                  type="text"
+                  id="preferredTime"
+                  name="preferredTime"
+                  placeholder="Например: Среда 17.00 или вечер после 18.00"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-positiv-sage/25 text-sm text-positiv-ink focus:outline-none focus:border-positiv-violet"
+                />
+              </div>
+
+              <!-- Предпросмотр готового сообщения -->
+              <div class="p-4 rounded-2xl bg-positiv-mintSoft/65 border border-positiv-sage/25 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-display text-xs font-bold uppercase tracking-wider text-positiv-sageDark">
+                    Готовое сообщение для отправки
+                  </span>
+                  <button
+                    type="button"
+                    id="copyMessageBtn"
+                    class="px-3 py-1.5 rounded-lg bg-white text-positiv-violetDark font-display text-xs font-bold border border-positiv-lilac/40 hover:bg-positiv-lavenderSoft transition"
+                  >
+                    Скопировать текст
+                  </button>
+                </div>
+                <textarea
+                  id="generatedMessage"
+                  rows="4"
+                  readonly
+                  class="w-full p-3 rounded-xl bg-white/95 border border-positiv-sage/20 text-xs sm:text-sm text-positiv-ink leading-relaxed focus:outline-none"
+                ></textarea>
+                <p id="copyFeedback" class="text-xs font-semibold text-positiv-sageDark min-h-[18px]"></p>
+              </div>
+
+              <!-- Кнопки перехода в мессенджеры и звонка -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
+                <a
+                  id="whatsappLink"
+                  href="https://wa.me/79889959729"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center px-4 py-3 rounded-xl bg-positiv-sageDark text-white font-display text-xs font-bold hover:opacity-95 transition"
+                >
+                  WhatsApp
+                </a>
+                <a
+                  id="telegramLink"
+                  href="https://t.me/+79889959729"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center px-4 py-3 rounded-xl bg-positiv-violet text-white font-display text-xs font-bold hover:opacity-95 transition"
+                >
+                  Telegram
+                </a>
+                <a
+                  id="maxLink"
+                  href="https://max.ru/79889959729"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center px-4 py-3 rounded-xl bg-positiv-violetDark text-white font-display text-xs font-bold hover:opacity-95 transition"
+                >
+                  MAX
+                </a>
+                <a
+                  href="tel:+79889959729"
+                  class="inline-flex items-center justify-center px-4 py-3 rounded-xl bg-white text-positiv-violetDark border border-positiv-violet/35 font-display text-xs font-bold hover:bg-positiv-lavenderSoft transition"
+                >
+                  Позвонить
+                </a>
+              </div>
+            </form>
+          </div>
+
+          <!-- Правая колонка: адрес и контакты -->
+          <div id="contacts" class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 border border-white/80 shadow-soft space-y-5">
+            <div class="space-y-1.5">
+              <p class="font-display text-xs font-bold uppercase tracking-[0.18em] text-positiv-violet">
+                Контакты и локация
+              </p>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-positiv-violetDark">
+                Ждём вас в «ПоЗитиВе»
+              </h2>
+            </div>
+
+            <div class="space-y-3.5">
+              <div class="p-4 rounded-2xl bg-white/95 border border-positiv-sage/20">
+                <p class="font-display text-xs font-bold uppercase tracking-wider text-positiv-sageDark">Адрес</p>
+                <p class="font-display text-base font-bold text-positiv-ink mt-1">
+                  ул. Шеболдаева, 97, площадь 2-ой Пятилетки
+                </p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white/95 border border-positiv-lilac/35">
+                <p class="font-display text-xs font-bold uppercase tracking-wider text-positiv-violet">Тренер и контактное лицо</p>
+                <p class="font-display text-base font-bold text-positiv-ink mt-1">Марина</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white/95 border border-positiv-sage/20">
+                <p class="font-display text-xs font-bold uppercase tracking-wider text-positiv-sageDark">Телефон и мессенджеры</p>
+                <a
+                  href="tel:+79889959729"
+                  class="inline-block font-display text-xl font-extrabold text-positiv-violetDark hover:text-positiv-violet transition mt-1"
+                >
+                  +7 (988) 995-97-29
+                </a>
+                <p class="text-xs text-positiv-muted mt-1">
+                  Номер доступен для звонка, MAX, Telegram и WhatsApp.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-positiv-lavenderSoft/75 border border-positiv-lilac/35 text-xs sm:text-sm text-positiv-ink/85 leading-relaxed">
+              Если вы нажимаете кнопку мессенджера или копируете текст заявки, сообщение с выбранным направлением и адресом <strong>ул. Шеболдаева, 97, площадь 2-ой Пятилетки</strong> уже будет готово к отправке.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="bg-positiv-violetDark text-white/90 py-8 mt-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <span class="font-script text-3xl text-white">Студия фитнеса «ПоЗитиВ»</span>
+        <p class="text-xs text-white/75 mt-1">ул. Шеболдаева, 97, площадь 2-ой Пятилетки • Тренер Марина</p>
+      </div>
+      <div class="text-xs text-white/80 space-y-1 sm:text-right">
+        <p><a href="tel:+79889959729" class="hover:underline font-semibold">+7 (988) 995-97-29</a></p>
+        <p>MAX • Telegram • WhatsApp • Звонки</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Мобильное меню
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+          mobileMenu.classList.toggle('hidden');
+          menuIconOpen.classList.toggle('hidden');
+          menuIconClose.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            menuIconOpen.classList.remove('hidden');
+            menuIconClose.classList.add('hidden');
+          });
+        });
+      }
+
+      // Фильтрация расписания по категориям
+      const filterButtons = document.querySelectorAll('.schedule-filter-btn');
+      const dayCards = document.querySelectorAll('.day-card');
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+
+          filterButtons.forEach(function (b) {
+            b.classList.remove('active', 'bg-positiv-violetDark', 'text-white');
+            b.classList.add('bg-white', 'text-positiv-ink');
+          });
+          btn.classList.add('active', 'bg-positiv-violetDark', 'text-white');
+          btn.classList.remove('bg-white', 'text-positiv-ink');
+
+          dayCards.forEach(function (card) {
+            const cardCats = (card.getAttribute('data-categories') || '').split(' ');
+            const slotItems = card.querySelectorAll('.slot-item');
+
+            if (filter === 'all') {
+              card.classList.remove('hidden');
+              slotItems.forEach(function (slot) {
+                slot.classList.remove('hidden');
+              });
+              return;
+            }
+
+            const hasDayMatch = cardCats.includes(filter);
+            if (!hasDayMatch) {
+              card.classList.add('hidden');
+              return;
+            }
+
+            card.classList.remove('hidden');
+            let anySlotVisible = false;
+
+            slotItems.forEach(function (slot) {
+              const slotCats = (slot.getAttribute('data-cats') || '').split(' ');
+              if (slotCats.includes(filter)) {
+                slot.classList.remove('hidden');
+                anySlotVisible = true;
+              } else {
+                slot.classList.add('hidden');
+              }
+            });
+
+            if (!anySlotVisible) {
+              slotItems.forEach(function (slot) {
+                slot.classList.remove('hidden');
+              });
+            }
+          });
+        });
+      });
+
+      // Форма записи и динамическое формирование сообщения
+      const clientNameInput = document.getElementById('clientName');
+      const participantTypeSelect = document.getElementById('participantType');
+      const directionSelect = document.getElementById('directionSelect');
+      const formatSelect = document.getElementById('formatSelect');
+      const preferredTimeInput = document.getElementById('preferredTime');
+      const generatedMessageArea = document.getElementById('generatedMessage');
+      const copyMessageBtn = document.getElementById('copyMessageBtn');
+      const copyFeedback = document.getElementById('copyFeedback');
+      const whatsappLink = document.getElementById('whatsappLink');
+      const telegramLink = document.getElementById('telegramLink');
+
+      function updateBookingMessage() {
+        const namePart = clientNameInput.value.trim() ? `Меня зовут ${clientNameInput.value.trim()}. ` : '';
+        const whoPart = participantTypeSelect.value === 'Ребёнок' ? 'Запись для ребёнка. ' : 'Запись для взрослого. ';
+        const directionPart = `Направление: ${directionSelect.value}. `;
+        const formatPart = `Вариант: ${formatSelect.value} (55 мин). `;
+        const timePart = preferredTimeInput.value.trim() ? `Пожелания по времени: ${preferredTimeInput.value.trim()}. ` : '';
+
+        const fullMessage =
+          `Здравствуйте, Марина! Хочу записаться в студию фитнеса «ПоЗитиВ» (ул. Шеболдаева, 97, площадь 2-ой Пятилетки). ` +
+          `${namePart}${whoPart}${directionPart}${formatPart}${timePart}`.trim();
+
+        generatedMessageArea.value = fullMessage;
+
+        const encodedText = encodeURIComponent(fullMessage);
+        if (whatsappLink) {
+          whatsappLink.href = `https://wa.me/79889959729?text=${encodedText}`;
+        }
+        if (telegramLink) {
+          telegramLink.href = `https://t.me/+79889959729?text=${encodedText}`;
+        }
+      }
+
+      [clientNameInput, participantTypeSelect, directionSelect, formatSelect, preferredTimeInput].forEach(function (el) {
+        if (el) {
+          el.addEventListener('input', updateBookingMessage);
+          el.addEventListener('change', updateBookingMessage);
+        }
+      });
+
+      // Выбор направления из карточек направлений
+      document.querySelectorAll('.select-direction-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const dir = btn.getAttribute('data-select-direction');
+          if (dir && directionSelect) {
+            const match = Array.from(directionSelect.options).find(function (opt) {
+              return opt.value === dir;
+            });
+            if (match) {
+              directionSelect.value = dir;
+            }
+          }
+          updateBookingMessage();
+          document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Выбор слота из расписания
+      document.querySelectorAll('.slot-book-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const slotText = btn.getAttribute('data-slot') || '';
+          if (preferredTimeInput && slotText) {
+            preferredTimeInput.value = slotText;
+          }
+          if (slotText.toLowerCase().includes('дети') && participantTypeSelect) {
+            participantTypeSelect.value = 'Ребёнок';
+          } else if (participantTypeSelect) {
+            participantTypeSelect.value = 'Взрослый';
+          }
+          updateBookingMessage();
+          document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Выбор тарифа из прайс-листа
+      document.querySelectorAll('.select-price-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const priceVal = btn.getAttribute('data-select-price');
+          if (priceVal && formatSelect) {
+            const match = Array.from(formatSelect.options).find(function (opt) {
+              return opt.value === priceVal;
+            });
+            if (match) {
+              formatSelect.value = priceVal;
+            }
+          }
+          updateBookingMessage();
+          document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Копирование сообщения в буфер обмена
+      if (copyMessageBtn && generatedMessageArea) {
+        copyMessageBtn.addEventListener('click', function () {
+          try {
+            generatedMessageArea.select();
+            generatedMessageArea.setSelectionRange(0, generatedMessageArea.value.length);
+            const copied = document.execCommand('copy');
+            if (copied) {
+              copyFeedback.textContent = 'Текст заявки скопирован — можно вставить в MAX, Telegram или WhatsApp.';
+            } else {
+              copyFeedback.textContent = 'Выделите текст в поле выше и скопируйте его вручную.';
+            }
+          } catch (err) {
+            copyFeedback.textContent = 'Выделите текст в поле выше и скопируйте его вручную.';
+          }
+        });
+      }
+
+      updateBookingMessage();
+    })();
+  </script>
+</body>
+</html>
